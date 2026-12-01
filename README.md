@@ -80,3 +80,13 @@ GitHub Actions owns analysis; Automatic Analysis is disabled. The scanner reads 
 The existing batch program and native pipe/socket transport are local interfaces. There is no hosted browser demo, HTTP deployment manifest, or configured cloud URL. A cloud browser demo would need an HTTP wrapper around terrain generation, a host for that wrapper and its generated images, and E2E tests against the actual deployed URL.
 
 Native generation and client/server demonstrations can already run locally. Cloud E2E can be added once that HTTP interface is deployed.
+
+## Versioned native releases
+
+Release **0.1.0** is available from [GitHub Releases](https://github.com/vtsyryuk/terrain_engine/releases/tag/v0.1.0). Download `terrain_engine-0.1.0-linux-x86_64.tar.gz` and `SHA256SUMS`, then verify with `sha256sum -c SHA256SUMS` before extracting.
+
+The archive contains runnable `bin/` executables, the source version, and `BUILD-INFO.txt` with the exact source commit. Binaries target **Linux x86_64, glibc 2.35 or newer (Ubuntu 22.04 baseline)**; they are not Windows/macOS executables. Repository access is required for private release assets.
+
+The Release binaries workflow builds and smoke-tests the extracted archive on PRs. Publishing a `v<VERSION>` GitHub release attaches the verified archive and checksums. Manual runs validate by default; `publish` requires an existing release at the exact verified commit. Update `VERSION` before releasing; published assets are never overwritten.
+
+The archive also includes `lib/libterrain_core.a`, public `include/` headers, and small `examples/` inputs. From the extracted root run `./bin/terrain_app examples/commands.txt --config examples/config.txt` or `./bin/terrain_demo examples/standalone.txt --config examples/config.txt`; inspect the generated BMP files in `output/`. The static library requires a compatible C++17 toolchain and runtime ABI.
