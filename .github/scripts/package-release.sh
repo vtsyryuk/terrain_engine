@@ -28,4 +28,4 @@ tar -xzf "release-assets/$name.tar.gz" -C "$work"
 test -s "$work/$name/output/demo.bmp"
 (cd "$work/$name" && ./bin/terrain_demo examples/standalone.txt --config examples/config.txt)
 test -s "$work/$name/output/standalone.bmp"
-(cd release-assets && sha256sum *.tar.gz > SHA256SUMS)
+(cd release-assets && sha256sum -- ./*.tar.gz > SHA256SUMS)
