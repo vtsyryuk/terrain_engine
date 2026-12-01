@@ -2,8 +2,8 @@
 set -euo pipefail
 version=$(tr -d '\r\n' < VERSION)
 name="terrain_engine-$version-linux-x86_64"
-test "$(uname -s)" = Linux
-test "$(uname -m)" = x86_64
+[[ "$(uname -s)" == Linux ]]
+[[ "$(uname -m)" == x86_64 ]]
 stage="build/release-package/$name"
 mkdir -p "$stage/bin" release-assets
 cmake -S . -B build/release -DCMAKE_BUILD_TYPE=Release
@@ -25,7 +25,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 tar -xzf "release-assets/$name.tar.gz" -C "$work"
 (cd "$work/$name" && ./bin/terrain_app examples/commands.txt --config examples/config.txt)
-test -s "$work/$name/output/demo.bmp"
+[[ -s "$work/$name/output/demo.bmp" ]]
 (cd "$work/$name" && ./bin/terrain_demo examples/standalone.txt --config examples/config.txt)
-test -s "$work/$name/output/standalone.bmp"
+[[ -s "$work/$name/output/standalone.bmp" ]]
 (cd release-assets && sha256sum -- ./*.tar.gz > SHA256SUMS)
